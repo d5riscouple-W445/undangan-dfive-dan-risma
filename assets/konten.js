@@ -86,7 +86,7 @@ const KONTEN = {
     // Simpan file mp3 di folder assets/ dengan nama musik.mp3 (atau ubah nama di bawah).
     // Kosongkan ('') kalau tidak ingin ada musik — tombolnya otomatis hilang.
     src: 'assets/musik.mp3',
-    volume: 1, // 0 - 1
+    volume: 0.5, // 0 - 1
   },
 
   /* ---------- Amplop digital / nomor rekening ---------- */
