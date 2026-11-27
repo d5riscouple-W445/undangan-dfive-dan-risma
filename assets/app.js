@@ -129,6 +129,17 @@ function renderGaleri() {
     img.alt = teksNilai(foto.alt);
     img.loading = 'lazy';
 
+    // Foto yang filenya belum ada (mis. "menyusul") tetap menyisakan tempat yang
+    // rapi, dan otomatis berganti jadi foto begitu filenya ditaruh di assets/img/.
+    img.addEventListener('error', () => {
+      img.remove();
+      figure.classList.add('is-empty');
+      const kosong = document.createElement('span');
+      kosong.className = 'gallery__empty';
+      kosong.textContent = 'Foto menyusul';
+      figure.append(kosong);
+    });
+
     figure.append(img);
     list.append(figure);
   });

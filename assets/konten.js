@@ -47,17 +47,14 @@ const KONTEN = {
     tanggal: 'Minggu, 27 Desember 2026 · Bandung',
   },
 
-  /* ---------- Rangkaian acara (boleh 1 atau 2 kartu) ---------- */
+  /* ---------- Rangkaian acara ---------- */
+  // Akad nikah & resepsi digabung dalam satu kartu. Setiap baris di "jam"
+  // (dipisah \n) tampil sebagai baris baru di kartu.
+  // Untuk menambah kartu lain, salin satu blok { ... } di bawah dan isi datanya.
   acara: [
     {
-      label: 'Akad Nikah',
-      jam: '08.00 — 10.00 WIB',
-      nama: '',
-      alamat: '',
-    },
-    {
-      label: 'Resepsi',
-      jam: '11.00 — 17.00 WIB',
+      label: 'Akad Nikah & Resepsi',
+      jam: 'Akad Nikah · 08.00 — 10.00 WIB\nResepsi · 11.00 — 17.00 WIB',
       nama: 'Kediaman Mempelai Wanita',
       alamat: 'Jl. Waas, Sukasari, Kec. Pameungpeuk, Kabupaten Bandung, Jawa Barat, Indonesia',
     },
@@ -74,10 +71,14 @@ const KONTEN = {
   /* ---------- Galeri (jumlah foto bebas) ---------- */
   // Foto pertama tampil besar, sisanya mengisi dua kolom di bawahnya.
   // Untuk menambah foto: simpan filenya di assets/img/, lalu tambah satu baris { src, alt }.
+  // Selama file fotonya belum ada, tempatnya tampil sebagai kotak "Foto menyusul".
   galeri: [
     { src: 'assets/img/gallery-1.jpeg', alt: 'Kedua mempelai berfoto di studio dengan latar biru' },
     { src: 'assets/img/gallery-2.jpeg', alt: 'Kedua mempelai di depan dekorasi bunga bertanda R & D' },
     { src: 'assets/img/gallery-3.jpeg', alt: 'Cincin pernikahan di telapak tangan kedua mempelai' },
+    { src: 'assets/img/gallery-4.jpeg', alt: '' },
+    { src: 'assets/img/gallery-5.jpeg', alt: '' },
+    { src: 'assets/img/gallery-6.jpeg', alt: '' },
   ],
 
   /* ---------- Musik latar ---------- */
@@ -85,7 +86,7 @@ const KONTEN = {
     // Simpan file mp3 di folder assets/ dengan nama musik.mp3 (atau ubah nama di bawah).
     // Kosongkan ('') kalau tidak ingin ada musik — tombolnya otomatis hilang.
     src: 'assets/musik.mp3',
-    volume: 0.55, // 0 - 1
+    volume: 1, // 0 - 1
   },
 
   /* ---------- Amplop digital / nomor rekening ---------- */
@@ -95,8 +96,8 @@ const KONTEN = {
     judul: 'Amplop Digital',
     lead: 'Doa restu Bapak/Ibu/Saudara sudah lebih dari cukup bagi kami. Namun bila ingin memberi tanda kasih, berikut ini rekening kami.',
     daftar: [
-      // { bank: 'BCA', nomor: '1234567890', atasNama: 'D. Five Zulkhaidir' },
-      // { bank: 'Mandiri', nomor: '0987654321', atasNama: 'Risma Raisa Evania' },
+      { bank: 'BCA', nomor: '3460925524', atasNama: 'D. Five Zulkhaidir' },
+      { bank: 'Mandiri', nomor: '1310021274883', atasNama: 'Risma Raisa Evania' },
     ],
   },
 
