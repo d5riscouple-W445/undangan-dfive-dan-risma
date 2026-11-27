@@ -79,7 +79,7 @@ const KONTEN = {
   rsvp: {
     // Link Google Form untuk RSVP. Selama masih kosong (''), tombolnya disembunyikan.
     // Contoh: 'https://forms.gle/xxxxxxxxxxxxxxxx'
-    formUrl: '',
+    formUrl: 'https://forms.gle/pDuJboAJpWSBTzDNA',
     formLabel: 'Isi Formulir RSVP',
     atauWa: 'atau kirim langsung lewat WhatsApp',
     sapaan: 'Halo D. Five & Risma,',
