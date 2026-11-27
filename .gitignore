@@ -1,0 +1,10 @@
+# File kerja lokal, tidak perlu ikut ke GitHub
+.dev-server.log
+.dev-server.pid
+.freebuff/
+threads/
+review-*.png
+
+# Sistem
+Thumbs.db
+.DS_Store
