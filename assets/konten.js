@@ -71,6 +71,35 @@ const KONTEN = {
     catatan: '',
   },
 
+  /* ---------- Galeri (jumlah foto bebas) ---------- */
+  // Foto pertama tampil besar, sisanya mengisi dua kolom di bawahnya.
+  // Untuk menambah foto: simpan filenya di assets/img/, lalu tambah satu baris { src, alt }.
+  galeri: [
+    { src: 'assets/img/gallery-1.jpeg', alt: 'Kedua mempelai berfoto di studio dengan latar biru' },
+    { src: 'assets/img/gallery-2.jpeg', alt: 'Kedua mempelai di depan dekorasi bunga bertanda R & D' },
+    { src: 'assets/img/gallery-3.jpeg', alt: 'Cincin pernikahan di telapak tangan kedua mempelai' },
+  ],
+
+  /* ---------- Musik latar ---------- */
+  musik: {
+    // Simpan file mp3 di folder assets/ dengan nama musik.mp3 (atau ubah nama di bawah).
+    // Kosongkan ('') kalau tidak ingin ada musik — tombolnya otomatis hilang.
+    src: 'assets/musik.mp3',
+    volume: 0.55, // 0 - 1
+  },
+
+  /* ---------- Amplop digital / nomor rekening ---------- */
+  // Isi "daftar" untuk menampilkan bagian ini. Kalau dibiarkan kosong, bagian ini
+  // tidak muncul sama sekali di undangan.
+  rekening: {
+    judul: 'Amplop Digital',
+    lead: 'Doa restu Bapak/Ibu/Saudara sudah lebih dari cukup bagi kami. Namun bila ingin memberi tanda kasih, berikut ini rekening kami.',
+    daftar: [
+      // { bank: 'BCA', nomor: '1234567890', atasNama: 'D. Five Zulkhaidir' },
+      // { bank: 'Mandiri', nomor: '0987654321', atasNama: 'Risma Raisa Evania' },
+    ],
+  },
+
   /* ---------- WhatsApp untuk RSVP ---------- */
   // Format internasional: 62 + nomor tanpa 0, tanpa +, tanpa spasi/tanda hubung.
   whatsapp: '6285817639012',

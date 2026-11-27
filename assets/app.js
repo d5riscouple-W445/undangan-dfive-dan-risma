@@ -64,6 +64,214 @@ const CONFIG = {
   whatsappNumber: ambilKonten('whatsapp') || '6281234567890',
 };
 
+/* ---------- Bantuan umum ---------- */
+
+function teksNilai(nilai) {
+  return String(nilai == null ? '' : nilai).trim();
+}
+
+/* ---------- Kartu acara (akad/resepsi) ---------- */
+// Kartu dibuat dari daftar "acara" di konten.js. Acara yang tempatnya masih kosong
+// (mis. akad yang belum dipakai) dilewati, jadi tidak ada kartu setengah jadi.
+
+function renderAcara() {
+  const list = $('acaraList');
+  if (!list) return;
+
+  const semua = Array.isArray(ambilKonten('acara')) ? ambilKonten('acara') : [];
+  const tampil = semua.filter((acara) => acara && (teksNilai(acara.nama) || teksNilai(acara.alamat)));
+
+  const buat = (tag, kelas, isi) => {
+    const el = document.createElement(tag);
+    el.className = kelas;
+    el.textContent = isi;
+    return el;
+  };
+
+  list.innerHTML = '';
+  tampil.forEach((acara) => {
+    const kartu = document.createElement('article');
+    kartu.className = 'reveal event';
+
+    if (teksNilai(acara.label)) kartu.append(buat('p', 'event__label', teksNilai(acara.label)));
+    if (teksNilai(acara.jam)) kartu.append(buat('p', 'event__time', teksNilai(acara.jam)));
+    if (teksNilai(acara.nama)) kartu.append(buat('h3', 'event__venue', teksNilai(acara.nama)));
+    if (teksNilai(acara.alamat)) kartu.append(buat('p', 'event__address', teksNilai(acara.alamat)));
+
+    list.append(kartu);
+  });
+
+  const judul = $('acaraJudul');
+  if (judul) judul.textContent = tampil.map((acara) => teksNilai(acara.label)).filter(Boolean).join(' & ');
+
+  // Tombol Maps tetap ditampilkan walau semua kartu acara kosong.
+  const section = document.querySelector('.section--events');
+  const adaMaps = Boolean(teksNilai(ambilKonten('maps.link')));
+  if (section) section.hidden = tampil.length === 0 && !adaMaps;
+}
+
+/* ---------- Galeri ---------- */
+
+function renderGaleri() {
+  const list = $('galeriList');
+  if (!list) return;
+
+  const semua = Array.isArray(ambilKonten('galeri')) ? ambilKonten('galeri') : [];
+  const tampil = semua.filter((foto) => foto && teksNilai(foto.src));
+
+  list.innerHTML = '';
+  tampil.forEach((foto) => {
+    const figure = document.createElement('figure');
+    figure.className = 'gallery__item';
+
+    const img = document.createElement('img');
+    img.src = teksNilai(foto.src);
+    img.alt = teksNilai(foto.alt);
+    img.loading = 'lazy';
+
+    figure.append(img);
+    list.append(figure);
+  });
+
+  const section = document.querySelector('.section--gallery');
+  if (section && tampil.length === 0) section.hidden = true;
+}
+
+/* ---------- Amplop digital / nomor rekening ---------- */
+
+function salinTeks(teks, tombol) {
+  const label = tombol.textContent;
+
+  const beriTanda = (berhasil) => {
+    tombol.textContent = berhasil ? 'Tersalin' : 'Salin manual';
+    window.setTimeout(() => { tombol.textContent = label; }, 1800);
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(teks).then(() => beriTanda(true)).catch(() => salinCadangan(teks, beriTanda));
+    return;
+  }
+
+  salinCadangan(teks, beriTanda);
+}
+
+// Cara lama untuk browser/HP yang tidak mengizinkan clipboard API (mis. bukan https).
+function salinCadangan(teks, selesai) {
+  const area = document.createElement('textarea');
+  area.value = teks;
+  area.setAttribute('readonly', '');
+  area.style.position = 'fixed';
+  area.style.top = '-1000px';
+  document.body.append(area);
+  area.select();
+
+  let berhasil = false;
+  try { berhasil = document.execCommand('copy'); } catch (e) { berhasil = false; }
+
+  area.remove();
+  selesai(berhasil);
+}
+
+function renderRekening() {
+  const list = $('giftList');
+  const section = $('giftSection');
+  if (!list || !section) return;
+
+  const semua = Array.isArray(ambilKonten('rekening.daftar')) ? ambilKonten('rekening.daftar') : [];
+  const tampil = semua.filter((rek) => rek && teksNilai(rek.nomor));
+
+  const buat = (tag, kelas, isi) => {
+    const el = document.createElement(tag);
+    el.className = kelas;
+    el.textContent = isi;
+    return el;
+  };
+
+  list.innerHTML = '';
+  tampil.forEach((rek) => {
+    const kartu = document.createElement('article');
+    kartu.className = 'reveal gift';
+
+    kartu.append(buat('p', 'gift__bank', teksNilai(rek.bank) || 'Rekening'));
+    kartu.append(buat('p', 'gift__number', teksNilai(rek.nomor)));
+    if (teksNilai(rek.atasNama)) kartu.append(buat('p', 'gift__owner', `a.n. ${teksNilai(rek.atasNama)}`));
+
+    const tombol = document.createElement('button');
+    tombol.type = 'button';
+    tombol.className = 'gift__copy';
+    tombol.textContent = 'Salin Nomor';
+    tombol.addEventListener('click', () => salinTeks(teksNilai(rek.nomor), tombol));
+    kartu.append(tombol);
+
+    list.append(kartu);
+  });
+
+  section.hidden = tampil.length === 0;
+}
+
+/* ---------- Musik latar ---------- */
+// Browser HP melarang suara berbunyi sendiri sebelum ada sentuhan dari tamu,
+// jadi musik baru diputar saat tombol "Buka Undangan" ditekan.
+
+const MUSIK = { audio: null, tombol: null, siap: false };
+
+function initMusik() {
+  const audio = $('bgm');
+  const tombol = $('musicBtn');
+  if (!audio || !tombol) return;
+
+  const src = teksNilai(ambilKonten('musik.src'));
+  if (!src) {
+    tombol.hidden = true;
+    return;
+  }
+
+  MUSIK.audio = audio;
+  MUSIK.tombol = tombol;
+
+  const volume = Number(ambilKonten('musik.volume'));
+  audio.volume = Number.isFinite(volume) ? Math.min(1, Math.max(0, volume)) : 0.55;
+  audio.loop = true;
+  audio.preload = 'auto';
+  audio.src = src;
+
+  audio.addEventListener('canplay', () => {
+    MUSIK.siap = true;
+    perbaruiTombolMusik();
+  });
+
+  // Kalau file musiknya belum ada, tombol disembunyikan agar tidak jadi tombol mati.
+  audio.addEventListener('error', () => {
+    MUSIK.siap = false;
+    tombol.hidden = true;
+  });
+
+  audio.addEventListener('play', perbaruiTombolMusik);
+  audio.addEventListener('pause', perbaruiTombolMusik);
+
+  tombol.addEventListener('click', () => {
+    if (audio.paused) {
+      putarMusik();
+    } else {
+      audio.pause();
+    }
+  });
+}
+
+function putarMusik() {
+  if (!MUSIK.audio || !MUSIK.siap) return;
+  const janji = MUSIK.audio.play();
+  if (janji && typeof janji.catch === 'function') janji.catch(() => perbaruiTombolMusik());
+}
+
+function perbaruiTombolMusik() {
+  if (!MUSIK.audio || !MUSIK.tombol) return;
+  MUSIK.tombol.hidden = !MUSIK.siap;
+  const nyala = !MUSIK.audio.paused;
+  MUSIK.tombol.classList.toggle('is-off', !nyala);
+  MUSIK.tombol.setAttribute('aria-label', nyala ? 'Matikan musik' : 'Nyalakan musik');
+}
+
 /* ---------- Cover ---------- */
 
 function initCover() {
@@ -72,6 +280,7 @@ function initCover() {
   const invitation = $('invitation');
 
   openBtn.addEventListener('click', () => {
+    putarMusik();
     cover.classList.add('is-closed');
     document.body.classList.remove('is-locked');
     invitation.setAttribute('aria-hidden', 'false');
@@ -196,7 +405,11 @@ function initRsvp() {
   });
 }
 
+renderAcara();
+renderGaleri();
+renderRekening();
 isiTeksDariKonten();
+initMusik();
 initCover();
 initGuestName();
 initCountdown();

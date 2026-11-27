@@ -62,18 +62,75 @@ whatsapp: '6281234567890',   // 62 + nomor tanpa 0, tanpa +, tanpa spasi
 
 Jam di `target` sebaiknya jam mulai acara. Setelah waktu itu lewat, countdown menampilkan `00`.
 
-## Ganti foto
+## Ganti foto cover
 
-Timpa file di `assets/img/` dengan **nama file yang sama**:
+Timpa file `assets/img/hero.jpg` dengan foto baru (portrait, mis. 1000 × 1400 px).
+Simpan sebagai JPG kualitas ~80, lebar ±1200 px agar ringan di HP.
 
-- `hero.jpg` — foto cover (portrait, mis. 1000 × 1400 px)
-- `gallery-1.jpeg` — foto besar di galeri (landscape, 16:10)
-- `gallery-2.jpeg` — kiri bawah (4:3)
-- `gallery-3.jpeg` — kanan bawah (4:3)
+## Galeri (tambah / kurangi foto)
 
-Simpan sebagai JPG kualitas ~80, lebar ±1200 px agar ringan di HP. Foto dipotong otomatis
-(`object-fit: cover`), jadi subjek sebaiknya di tengah. Teks alternatif foto (`alt`)
-diatur di `index.html` kalau perlu disesuaikan.
+Foto galeri diatur lewat daftar `galeri` di `assets/konten.js`, bukan di `index.html`:
+
+```js
+galeri: [
+  { src: 'assets/img/gallery-1.jpeg', alt: 'Keterangan foto' },
+  { src: 'assets/img/gallery-2.jpeg', alt: 'Keterangan foto' },
+],
+```
+
+Cara menambah foto:
+
+1. Simpan file fotonya di `assets/img/` (mis. `gallery-4.jpeg`, lebar ±1200 px).
+2. Tambah satu baris `{ src: 'assets/img/gallery-4.jpeg', alt: '...' },` di daftar itu.
+3. Simpan, refresh, lalu push.
+
+Foto **pertama** tampil besar (16:10), foto berikutnya mengisi dua kolom (4:3). Jumlah
+foto bebas; `alt` adalah teks pengganti kalau foto gagal dimuat (baiknya diisi singkat).
+
+## Musik latar
+
+1. Simpan file lagu di `assets/` dengan nama **`musik.mp3`** (mp3 paling aman untuk semua HP).
+2. Ukuran ideal di bawah ±3 MB supaya tamu tidak menunggu lama.
+
+Di `assets/konten.js`:
+
+```js
+musik: {
+  src: 'assets/musik.mp3',  // kosongkan ('') untuk mematikan musik
+  volume: 0.55,             // 0 - 1
+},
+```
+
+Browser HP tidak mengizinkan suara berbunyi sendiri, jadi musik mulai diputar saat tamu
+menekan **Buka Undangan** (itu sentuhan pertama dari tamu). Tombol bulat di kanan bawah
+untuk mematikan/menyalakan musik. Kalau file `musik.mp3` belum ada, tombolnya otomatis
+disembunyikan — jadi undangan tetap rapi sebelum lagunya diunggah.
+
+## Nomor rekening / amplop digital
+
+Isi daftar `rekening` di `assets/konten.js`:
+
+```js
+rekening: {
+  judul: 'Amplop Digital',
+  lead: 'Doa restu Bapak/Ibu/Saudara sudah lebih dari cukup bagi kami...',
+  daftar: [
+    { bank: 'BCA', nomor: '1234567890', atasNama: 'D. Five Zulkhaidir' },
+    { bank: 'Mandiri', nomor: '0987654321', atasNama: 'Risma Raisa Evania' },
+  ],
+},
+```
+
+Setiap rekening tampil sebagai kartu dengan tombol **Salin Nomor**. Selama `daftar` masih
+kosong, bagian ini tidak muncul sama sekali di undangan. Nomor ditulis sebagai teks (boleh
+pakai spasi/tanda hubung, mis. `1234 5678 90`) — yang disalin persis seperti yang ditulis.
+
+## Acara: akad & resepsi
+
+Kartu acara dibuat otomatis dari daftar `acara`. Acara yang `nama` **dan** `alamat`-nya
+kosong tidak ditampilkan, dan judul bagiannya mengikuti acara yang tampil. Karena itu akad
+yang belum dipakai cukup dibiarkan kosong; kalau nanti mau ditampilkan, isi `nama` dan
+`alamat`-nya.
 
 ## Ubah warna
 

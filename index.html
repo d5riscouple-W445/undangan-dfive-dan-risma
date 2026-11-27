@@ -87,26 +87,15 @@
       </div>
     </section>
 
-    <!-- Acara -->
+    <!-- Acara — kartu dibuat otomatis dari daftar "acara" di assets/konten.js.
+         Acara yang tempatnya dikosongkan tidak akan ditampilkan. -->
     <section class="section section--events">
       <div class="reveal">
-        <p class="eyebrow">Rangkaian Acara</p>
-        <h2 class="section__title">Akad &amp; Resepsi</h2>
+        <p class="eyebrow">Waktu &amp; Tempat</p>
+        <h2 class="section__title" id="acaraJudul">Resepsi</h2>
       </div>
 
-      <article class="reveal event">
-        <p class="event__label" data-k="acara.0.label">Akad Nikah</p>
-        <p class="event__time" data-k="acara.0.jam">08.00 — 10.00 WIB</p>
-        <h3 class="event__venue" data-k="acara.0.nama"></h3>
-        <p class="event__address" data-k="acara.0.alamat"></p>
-      </article>
-
-      <article class="reveal event">
-        <p class="event__label" data-k="acara.1.label">Resepsi</p>
-        <p class="event__time" data-k="acara.1.jam">11.00 — 14.00 WIB</p>
-        <h3 class="event__venue" data-k="acara.1.nama">Graha Amerta — Ballroom</h3>
-        <p class="event__address" data-k="acara.1.alamat">Jl. Waas, Sukasari, Kec. Pameungpeuk, Kabupaten Bandung, Jawa Barat, Indonesia</p>
-      </article>
+      <div id="acaraList"></div>
 
       <div class="reveal">
         <a class="btn btn--outline" id="mapsLink" href="https://www.google.com/maps/search/?api=1&amp;query=Graha%20Amerta%20Bandung" target="_blank" rel="noopener" data-k="maps.label" data-k-href="maps.link">
@@ -123,18 +112,21 @@
         <h2 class="section__title">Galeri</h2>
       </div>
 
-      <div class="gallery reveal">
-        <figure class="gallery__item">
-          <img src="assets/img/gallery-1.jpeg" alt="Kedua mempelai berfoto di studio dengan latar biru" loading="lazy" width="1280" height="852">
-        </figure>
-        <figure class="gallery__item">
-          <img src="assets/img/gallery-2.jpeg" alt="Kedua mempelai di depan dekorasi bunga bertanda R &amp; D" loading="lazy" width="853" height="640">
-        </figure>
-        <figure class="gallery__item">
-          <img src="assets/img/gallery-3.jpeg" alt="Cincin pernikahan di telapak tangan kedua mempelai" loading="lazy" width="1280" height="853">
-        </figure>
-      </div>
+      <!-- Foto diambil dari daftar "galeri" di assets/konten.js.
+           Untuk menambah foto, taruh filenya di assets/img/ lalu tambahkan satu baris di sana. -->
+      <div class="gallery reveal" id="galeriList"></div>
       <p class="hint reveal" data-k="rsvp.catatanGaleri">Foto akan diperbarui menjelang hari acara.</p>
+    </section>
+
+    <!-- Amplop digital / rekening — muncul otomatis kalau daftar "rekening" diisi. -->
+    <section class="section section--gift" id="giftSection" hidden>
+      <div class="reveal">
+        <p class="eyebrow">Wedding Gift</p>
+        <h2 class="section__title" data-k="rekening.judul">Amplop Digital</h2>
+        <p class="section__lead" data-k="rekening.lead"></p>
+      </div>
+
+      <div class="gift__list" id="giftList"></div>
     </section>
 
     <!-- RSVP -->
@@ -202,6 +194,16 @@
     </footer>
 
   </main>
+
+  <!-- Musik latar: diputar saat tamu menekan "Buka Undangan", dan bisa dimatikan lewat tombol ini. -->
+  <audio id="bgm" loop preload="none"></audio>
+  <button class="music" id="musicBtn" type="button" aria-label="Matikan musik" hidden>
+    <svg class="music__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l10-2v13"></path>
+      <circle cx="6.5" cy="18" r="2.5"></circle>
+      <circle cx="16.5" cy="16" r="2.5"></circle>
+    </svg>
+  </button>
 
   <script src="assets/konten.js"></script>
   <script src="assets/app.js"></script>
