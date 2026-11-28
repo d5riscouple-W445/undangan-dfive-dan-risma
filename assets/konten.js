@@ -114,7 +114,7 @@ const KONTEN = {
     // "RSVP masuk Google Sheets". Tempel hasil deploy-nya di antara tanda kutip.
     // Contoh: 'https://script.google.com/macros/s/AKfycb.../exec'
     // Selama masih kosong (''), tamu diarahkan mengirim konfirmasi lewat WhatsApp.
-    scriptUrl: 'https://script.google.com/macros/s/AKfycbwNtfNC_VFpsXpJPW04Hub5vc2TD1uCHcJQeruPkyPRiDbpSiyyNFo61hUjYb-JT5Px/exec',
+    scriptUrl: 'https://script.google.com/macros/s/AKfycbziPHm47L7Rimkt2AMmdAFR0QGPjGjO1rrF-QAFofSvdIdw51-r_xDHEjCjmMxXFAlj_Q/exec',
     tombol: 'Kirim Konfirmasi',
     sukses: 'Terima kasih! Konfirmasi kehadiranmu sudah kami terima.',
     gagal: 'Konfirmasi belum terkirim. Periksa koneksi lalu coba lagi.',
