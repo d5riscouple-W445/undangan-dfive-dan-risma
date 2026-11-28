@@ -15,7 +15,8 @@ Semua teks undangan diambil dari **satu file data**: `assets/konten.js`.
 | File | Isinya | Perlu diedit? |
 |---|---|---|
 | `assets/konten.js` | **Semua teks**: nama, tanggal, acara, alamat, maps, nomor WA, ucapan | ✅ Ya, di sini saja |
-| `assets/img/` | Foto cover + galeri | ✅ Ya (ganti filenya) |
+| `assets/img/` | Foto cover, galeri, basmalah, QR lokasi | ✅ Ya (ganti filenya) |
+| `apps-script/Code.gs` | Kode penampung RSVP ke Google Sheets | Hanya sekali, saat menyiapkan RSVP |
 | `assets/styles.css` | Warna, font, jarak, ukuran | Hanya kalau mau ubah desain |
 | `index.html` | Struktur halaman | Tidak (teks bawaan hanya cadangan) |
 | `assets/app.js` | Countdown, RSVP, animasi | Tidak |
@@ -86,6 +87,13 @@ Cara menambah foto:
 
 Foto **pertama** tampil besar (16:10), foto berikutnya mengisi dua kolom (4:3). Jumlah
 foto bebas; `alt` adalah teks pengganti kalau foto gagal dimuat (baiknya diisi singkat).
+Saat ini terpasang 9 foto (`assets/img/gallery-1.jpeg` … `gallery-9.jpeg`).
+
+## Basmalah di atas kutipan
+
+Gambar kaligrafi basmalah ada di `assets/img/basmalah.png` (PNG latar transparan) dan
+tampil paling atas setelah tombol **Buka Undangan**. Ganti gambarnya dengan menimpa file
+tersebut — ukurannya diatur lewat `.basmalah` di `assets/styles.css`.
 
 ## Musik latar
 
@@ -132,6 +140,14 @@ kosong tidak ditampilkan, dan judul bagiannya mengikuti acara yang tampil. Karen
 yang belum dipakai cukup dibiarkan kosong; kalau nanti mau ditampilkan, isi `nama` dan
 `alamat`-nya.
 
+## QR lokasi
+
+Di bawah tombol **Buka Lokasi di Google Maps** ada kotak berisi kode QR lokasi
+(`assets/img/qr-maps.png`). Gambar ini dibuat sekali dari link `maps.link`. Kalau link
+lokasinya berubah, buat ulang gambarnya — mis. lewat situs pembuat QR gratis — lalu timpa
+file `assets/img/qr-maps.png` (PNG persegi, latar putih). Teks "Pindai untuk membuka
+lokasi" ada di `index.html` bagian `maps__qr`.
+
 ## Ubah warna
 
 Di bagian paling atas `assets/styles.css`:
@@ -163,25 +179,45 @@ http://127.0.0.1:5178/?to=Keluarga%20Bapak%20Santoso
 Spasi ditulis `%20`. Baris "Kepada …" muncul otomatis di cover, dan nama mempelai
 pada pesan WhatsApp ikut menyesuaikan data di `konten.js`.
 
-## RSVP: Google Forms + Google Sheets
+## RSVP: formulir di undangan → Google Sheets
 
-1. Buat form di [forms.google.com](https://forms.google.com) dengan pertanyaan:
-   **Nama**, **Kehadiran** (Hadir / Tidak hadir), **Jumlah tamu** (1–4), **Ucapan** (opsional).
-2. Tab **Responses** → ikon Sheets → **Link to Sheets** agar semua jawaban otomatis masuk spreadsheet.
-3. Klik **Send → Link** (atau *shorten URL*), salin link `https://forms.gle/...`.
+Tamu mengisi formulir langsung di undangan (tanpa pindah ke Google Form). Jawabannya
+dikirim ke Google Sheets lewat **Google Apps Script** — ini yang perlu disiapkan sekali saja.
+
+### 1. Siapkan spreadsheet
+
+1. Buka [sheets.new](https://sheets.new), beri nama mis. **RSVP D. Five & Risma**.
+2. Menu **Extensions → Apps Script**.
+3. Hapus isi `Code.gs` yang ada, lalu tempel seluruh isi file `apps-script/Code.gs`
+   dari folder undangan ini. Simpan (Ctrl+S).
+4. Di `Code.gs`, fungsi `doGet` bisa dijalankan sekali (**Run → pilih `doGet` → Run**) untuk
+   memastikan sheet `RSVP` dan judul kolomnya dibuat. Izinkan akses saat diminta.
+
+### 2. Deploy sebagai Web App
+
+1. **Deploy → New deployment** → ikon gerigi → **Web app**.
+2. **Execute as**: *Me*. **Who has access**: *Anyone*.
+3. **Deploy**, lalu salin **Web app URL** (berakhiran `/exec`).
 4. Tempel di `assets/konten.js`:
 
 ```js
 rsvp: {
-  formUrl: 'https://forms.gle/xxxxxxxxxxxxxxxx',  // tombol "Isi Formulir RSVP" muncul setelah diisi
-  formLabel: 'Isi Formulir RSVP',
+  scriptUrl: 'https://script.google.com/macros/s/AKfycb.../exec',
   ...
 },
 ```
 
-Selama `formUrl` masih kosong, tombol Google Form dan kata "atau" disembunyikan, dan tamu
-hanya melihat form WhatsApp. Keduanya bisa dipakai bersamaan: Google Form untuk rekap,
-WhatsApp untuk tamu yang ingin balas langsung.
+Setelah diisi, tombol **Kirim Konfirmasi** menyimpan jawaban ke sheet `RSVP`:
+Waktu, Nama, Kehadiran, Jumlah tamu, Ucapan, dan nama tamu dari link `?to=`.
+
+### Kalau `scriptUrl` belum diisi atau gagal
+
+Undangan tidak menampilkan error teknis: pesan singkat muncul, lalu tautan
+**Kirim konfirmasi lewat WhatsApp** ditampilkan sebagai jalan alternatif ke nomor di
+`whatsapp`. Jadi RSVP tetap bisa dipakai sebelum Apps Script disiapkan.
+
+> Setiap kali `Code.gs` diubah, lakukan **Deploy → Manage deployments → Edit → Version: New version**,
+> supaya URL `/exec` yang sama memakai kode terbaru.
 
 ## Hosting gratis di GitHub Pages
 

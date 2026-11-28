@@ -35,6 +35,11 @@
   <!-- ============ ISI UNDANGAN ============ -->
   <main id="invitation" aria-hidden="true">
 
+    <!-- Basmalah -->
+    <section class="section section--basmalah">
+      <img class="basmalah" src="assets/img/basmalah.png" alt="Bismillahirrahmanirrahim" width="500" height="303">
+    </section>
+
     <!-- Quote -->
     <section class="section section--quote">
       <div class="reveal">
@@ -101,6 +106,13 @@
         <a class="btn btn--outline" id="mapsLink" href="https://www.google.com/maps/search/?api=1&amp;query=Graha%20Amerta%20Bandung" target="_blank" rel="noopener" data-k="maps.label" data-k-href="maps.link">
           Buka Lokasi di Google Maps
         </a>
+
+        <!-- Kode QR lokasi. Gambar dibuat dari link "maps.link" di konten.js;
+             cara memperbaruinya ada di README. -->
+        <figure class="maps__qr">
+          <img src="assets/img/qr-maps.png" alt="Kode QR lokasi acara" width="600" height="600">
+          <figcaption>Pindai untuk membuka lokasi</figcaption>
+        </figure>
         <!-- <p class="hint" data-k="maps.catatan">Area parkir tersedia di sisi timur gedung.</p> -->
       </div>
     </section>
@@ -139,12 +151,6 @@
         </p>
       </div>
 
-      <div class="reveal rsvp__form-link">
-        <a class="btn btn--solid" href="#" target="_blank" rel="noopener" data-k="rsvp.formLabel" data-k-href="rsvp.formUrl">Isi Formulir RSVP</a>
-      </div>
-
-      <p class="reveal rsvp__atau" data-k="rsvp.atauWa">atau kirim langsung lewat WhatsApp</p>
-
       <form class="reveal form" id="rsvpForm" novalidate>
         <div class="field">
           <label class="field__label" for="rsvpName">Nama</label>
@@ -176,8 +182,13 @@
         </div>
 
         <p class="form__error" id="rsvpError" role="alert" hidden>Mohon isi nama terlebih dahulu.</p>
+        <p class="form__success" id="rsvpSuccess" role="status" hidden>Terima kasih! Konfirmasi kehadiranmu sudah kami terima.</p>
 
-        <button class="btn btn--solid" type="submit">Kirim via WhatsApp</button>
+        <button class="btn btn--solid" id="rsvpSubmit" type="submit" data-k="rsvp.tombol">Kirim Konfirmasi</button>
+
+        <p class="form__fallback" id="rsvpFallback" hidden>
+          <a id="rsvpWaLink" href="#" target="_blank" rel="noopener">Kirim konfirmasi lewat WhatsApp</a>
+        </p>
       </form>
     </section>
 

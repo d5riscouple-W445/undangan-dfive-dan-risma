@@ -365,54 +365,101 @@ function initReveal() {
   items.forEach((el) => observer.observe(el));
 }
 
-/* ---------- RSVP lewat WhatsApp ---------- */
+/* ---------- RSVP: formulir langsung dikirim ke Google Sheets ---------- */
+// Jawaban dikirim sebagai POST ke Web App Google Apps Script (lihat
+// apps-script/Code.gs) yang menambahkannya sebagai baris baru di spreadsheet.
+// Kalau URL-nya belum diisi atau pengiriman gagal, tamu diberi jalan lewat WhatsApp.
 
 function initRsvp() {
   const form = $('rsvpForm');
-
-  // Tanpa link Google Form, tombol formulir dan kata "atau" disembunyikan
-  // supaya bagian RSVP tidak menampilkan pilihan yang kosong.
-  const hasFormUrl = Boolean(String(ambilKonten('rsvp.formUrl') || '').trim());
-  const formLink = document.querySelector('.rsvp__form-link');
-  const atau = document.querySelector('.rsvp__atau');
-  if (formLink) formLink.hidden = !hasFormUrl;
-  if (atau) atau.hidden = !hasFormUrl;
-
   if (!form) return;
 
   const error = $('rsvpError');
+  const sukses = $('rsvpSuccess');
+  const tombol = $('rsvpSubmit');
+  const fallback = $('rsvpFallback');
+  const waLink = $('rsvpWaLink');
   const nameInput = $('rsvpName');
   const attendance = $('rsvpAttendance');
   const guests = $('rsvpGuests');
   const message = $('rsvpMessage');
-  const sapaan = ambilKonten('rsvp.sapaan') || 'Halo,';
 
-  form.addEventListener('submit', (event) => {
+  const scriptUrl = teksNilai(ambilKonten('rsvp.scriptUrl'));
+  const sapaan = ambilKonten('rsvp.sapaan') || 'Halo,';
+  const pesanSukses = ambilKonten('rsvp.sukses') || 'Terima kasih! Konfirmasi sudah kami terima.';
+  const pesanGagal = ambilKonten('rsvp.gagal') || 'Konfirmasi belum terkirim. Coba lagi ya.';
+  const pesanWajibNama = ambilKonten('rsvp.wajibNama') || 'Mohon isi nama terlebih dahulu.';
+  const labelTombol = tombol ? tombol.textContent.trim() : 'Kirim Konfirmasi';
+
+  // Nama tamu dari link (?to=Nama) ikut dikirim supaya rekap di Sheets jelas.
+  function namaTamu() {
+    const baris = $('guestLine');
+    const nama = $('guestName');
+    return baris && nama && !baris.hidden ? nama.textContent.trim() : '';
+  }
+
+  function tampilkanFallbackWa() {
+    if (!fallback || !waLink) return;
+    const baris = [sapaan, `Saya *${nameInput.value.trim()}*.`, `Konfirmasi kehadiran: *${attendance.value}*`];
+    if (attendance.value === 'Hadir') baris.push(`Jumlah tamu: ${guests.value} orang`);
+    const ucapan = message.value.trim();
+    if (ucapan) baris.push(`Ucapan: ${ucapan}`);
+    waLink.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(baris.join('\n'))}`;
+    fallback.hidden = false;
+  }
+
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
-    const name = nameInput.value.trim();
-    if (!name) {
+    const nama = nameInput.value.trim();
+    if (!nama) {
+      error.textContent = pesanWajibNama;
       error.hidden = false;
       nameInput.focus();
       return;
     }
+
     error.hidden = true;
+    sukses.hidden = true;
+    if (fallback) fallback.hidden = true;
 
-    const lines = [
-      sapaan,
-      `Saya *${name}*.`,
-      `Konfirmasi kehadiran: *${attendance.value}*`,
-    ];
-
-    if (attendance.value === 'Hadir') {
-      lines.push(`Jumlah tamu: ${guests.value} orang`);
+    if (!scriptUrl) {
+      error.textContent = 'Formulir belum tersambung ke Google Sheets.';
+      error.hidden = false;
+      tampilkanFallbackWa();
+      return;
     }
 
-    const note = message.value.trim();
-    if (note) lines.push(`Ucapan: ${note}`);
+    // no-cors: Google Apps Script tidak mengirim header CORS, jadi balasannya
+    // tidak bisa dibaca. Permintaan tetap sampai dan baris tetap ditambahkan.
+    const isi = new URLSearchParams({
+      nama,
+      kehadiran: attendance.value,
+      jumlah: attendance.value === 'Hadir' ? guests.value : '',
+      ucapan: message.value.trim(),
+      tamu: namaTamu(),
+    });
 
-    const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
-    window.open(url, '_blank', 'noopener');
+    if (tombol) {
+      tombol.disabled = true;
+      tombol.textContent = 'Mengirim…';
+    }
+
+    try {
+      await fetch(scriptUrl, { method: 'POST', mode: 'no-cors', body: isi });
+      sukses.textContent = pesanSukses;
+      sukses.hidden = false;
+      form.reset();
+      if (tombol) tombol.textContent = 'Terkirim';
+    } catch (err) {
+      error.textContent = pesanGagal;
+      error.hidden = false;
+      tampilkanFallbackWa();
+      if (tombol) {
+        tombol.disabled = false;
+        tombol.textContent = labelTombol;
+      }
+    }
   });
 }
 

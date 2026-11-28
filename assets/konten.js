@@ -73,12 +73,15 @@ const KONTEN = {
   // Untuk menambah foto: simpan filenya di assets/img/, lalu tambah satu baris { src, alt }.
   // Selama file fotonya belum ada, tempatnya tampil sebagai kotak "Foto menyusul".
   galeri: [
-    { src: 'assets/img/gallery-1.jpeg', alt: 'Kedua mempelai berfoto di studio dengan latar biru' },
+    { src: 'assets/img/gallery-1.jpeg', alt: 'Kedua mempelai berfoto bersama di depan dekorasi bunga' },
     { src: 'assets/img/gallery-2.jpeg', alt: 'Kedua mempelai di depan dekorasi bunga bertanda R & D' },
     { src: 'assets/img/gallery-3.jpeg', alt: 'Cincin pernikahan di telapak tangan kedua mempelai' },
-    { src: 'assets/img/gallery-4.jpeg', alt: '' },
-    { src: 'assets/img/gallery-5.jpeg', alt: '' },
-    { src: 'assets/img/gallery-6.jpeg', alt: '' },
+    { src: 'assets/img/gallery-4.jpeg', alt: 'Keluarga duduk bersama saat prosesi akad nikah' },
+    { src: 'assets/img/gallery-5.jpeg', alt: 'Kedua mempelai di depan dekorasi bunga' },
+    { src: 'assets/img/gallery-6.jpeg', alt: 'Momen kebersamaan keluarga di hari akad' },
+    { src: 'assets/img/gallery-7.jpeg', alt: 'Prosesi akad nikah di depan dekorasi bunga' },
+    { src: 'assets/img/gallery-8.jpeg', alt: 'Mempelai wanita dan keluarga saat acara' },
+    { src: 'assets/img/gallery-9.jpeg', alt: 'Kebersamaan keluarga besar di hari bahagia' },
   ],
 
   /* ---------- Musik latar ---------- */
@@ -107,14 +110,18 @@ const KONTEN = {
 
   /* ---------- RSVP ---------- */
   rsvp: {
-    // Link Google Form untuk RSVP. Selama masih kosong (''), tombolnya disembunyikan.
-    // Contoh: 'https://forms.gle/xxxxxxxxxxxxxxxx'
-    formUrl: 'https://forms.gle/pDuJboAJpWSBTzDNA',
-    formLabel: 'Isi Formulir RSVP',
-    atauWa: 'atau kirim langsung lewat WhatsApp',
+    // URL Web App Google Apps Script. Panduan lengkapnya ada di README bagian
+    // "RSVP masuk Google Sheets". Tempel hasil deploy-nya di antara tanda kutip.
+    // Contoh: 'https://script.google.com/macros/s/AKfycb.../exec'
+    // Selama masih kosong (''), tamu diarahkan mengirim konfirmasi lewat WhatsApp.
+    scriptUrl: '',
+    tombol: 'Kirim Konfirmasi',
+    sukses: 'Terima kasih! Konfirmasi kehadiranmu sudah kami terima.',
+    gagal: 'Konfirmasi belum terkirim. Periksa koneksi lalu coba lagi.',
+    wajibNama: 'Mohon isi nama terlebih dahulu.',
     sapaan: 'Halo D. Five & Risma,',
     lead: 'Kehadiran dan doa restumu sangat berarti bagi kami.',
-    catatanGaleri: 'Foto akan diperbarui menjelang hari acara.',
+    catatanGaleri: '',
   },
 
   /* ---------- Penutup ---------- */
