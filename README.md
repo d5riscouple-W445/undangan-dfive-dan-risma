@@ -110,7 +110,9 @@ musik: {
 ```
 
 Browser HP tidak mengizinkan suara berbunyi sendiri, jadi musik mulai diputar saat tamu
-menekan **Buka Undangan** (itu sentuhan pertama dari tamu). Tombol bulat di kanan bawah
+menekan **Buka Undangan** (itu sentuhan pertama dari tamu). File musik sengaja tidak
+diunduh lebih awal, sehingga halaman pembuka tetap ringan; baru setelah tombol ditekan
+lagu mulai diambil dari server. Tombol bulat di kanan bawah
 untuk mematikan/menyalakan musik. Kalau file `musik.mp3` belum ada, tombolnya otomatis
 disembunyikan — jadi undangan tetap rapi sebelum lagunya diunggah.
 
@@ -170,14 +172,44 @@ Server tidak meng-cache file, jadi cukup refresh setelah menyimpan.
 
 ## Link personalisasi tamu
 
-Tambahkan `?to=` di belakang link, contoh:
+Setiap tamu bisa mendapat link sendiri dengan tambahan `?to=` di belakang alamat undangan, contoh:
 
 ```
-http://127.0.0.1:5178/?to=Keluarga%20Bapak%20Santoso
+https://d5riscouple-w445.github.io/undangan-dfive-dan-risma/?to=Keluarga%20Bapak%20Santoso
 ```
 
-Spasi ditulis `%20`. Baris "Kepada …" muncul otomatis di cover, dan nama mempelai
-pada pesan WhatsApp ikut menyesuaikan data di `konten.js`.
+Spasi ditulis `%20`. Selama `?to=` ada, cover menampilkan sapaan berformat:
+
+```
+Kepada Yth,
+Bapak/Ibu/Saudara/i
+Budi Santoso
+di Bandung
+```
+
+Tiga baris teksnya diatur di bagian `tamu` pada `assets/konten.js` (`pembuka`, `sapaan`,
+`tempat`) — kosongkan salah satunya kalau tidak ingin baris itu tampil. Baris sapaan ini
+rata tengah dan hanya muncul pada link yang memakai `?to=`; link biasa tetap seperti semula.
+
+Dua hal yang ikut memakai nama dari link:
+
+- Kolom **Nama** di form RSVP terisi otomatis (tamu masih bisa mengubahnya).
+- Kolom **Tamu (link)** di sheet `RSVP` mencatat nama tersebut saat tamu mengirim konfirmasi.
+
+### Membuat link untuk banyak tamu sekaligus
+
+Membuat link satu per satu terlalu lama kalau tamunya puluhan. Ada alat bantu lokal bernama
+**`buat-link.html`** di folder undangan ini:
+
+1. Buka file `buat-link.html` dengan klik dua kali (langsung jalan di browser, tanpa server).
+2. Tempel daftar nama, satu nama per baris, lalu tekan **Buat Link**.
+3. Setiap nama menghasilkan link undangan sendiri dan pesan WhatsApp siap kirim.
+   Tombol **Salin Link**, **Salin Pesan**, atau **Buka WhatsApp** ada di tiap baris;
+   **Salin Semua Link** / **Salin Semua Pesan** untuk sekaligus.
+
+Alamat undangan dan template pesan tersimpan di browser (localStorage), jadi cukup diisi
+sekali. File ini sengaja masuk `.gitignore` — hanya ada di laptop, tidak pernah ikut
+terunggah ke GitHub Pages.
 
 ## RSVP: formulir di undangan → Google Sheets
 
@@ -209,6 +241,11 @@ rsvp: {
 
 Setelah diisi, tombol **Kirim Konfirmasi** menyimpan jawaban ke sheet `RSVP`:
 Waktu, Nama, Kehadiran, Jumlah tamu, Ucapan, dan nama tamu dari link `?to=`.
+
+### Setelah hari-H lewat
+
+Angka countdown otomatis diganti kalimat penutup (`countdown.selesai` di `konten.js`,
+bawaan *"Hari bahagia telah tiba."*), jadi tidak ada deretan `00` yang membingungkan.
 
 ### Menampilkan ucapan di undangan
 

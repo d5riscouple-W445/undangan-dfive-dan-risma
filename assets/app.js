@@ -1,5 +1,5 @@
 /* ============================================
-   Undangan Pernikahan — Raka & Nadia
+   Undangan Pernikahan — D. Five & Risma
    Logika halaman. Isi teks diambil dari assets/konten.js
    ============================================ */
 
@@ -59,7 +59,7 @@ function isiTeksDariKonten() {
 
 const CONFIG = {
   // Tanggal akad (zona waktu WIB / +07:00)
-  weddingDate: ambilKonten('countdown.target') || '2026-12-12T08:00:00+07:00',
+  weddingDate: ambilKonten('countdown.target') || '2026-12-27T08:00:00+07:00',
   // Nomor WhatsApp penerima RSVP, format internasional tanpa "+" dan tanpa spasi
   whatsappNumber: ambilKonten('whatsapp') || '6281234567890',
 };
@@ -239,17 +239,18 @@ function initMusik() {
 
   MUSIK.audio = audio;
   MUSIK.tombol = tombol;
+  // Dianggap siap sejak src dipasang; putarMusik() yang memicu unduhan file.
+  MUSIK.siap = true;
 
   const volume = Number(ambilKonten('musik.volume'));
-  audio.volume = Number.isFinite(volume) ? Math.min(1, Math.max(0, volume)) : 0.55;
+  audio.volume = Number.isFinite(volume) ? Math.min(1, Math.max(0, volume)) : 0.5;
   audio.loop = true;
-  audio.preload = 'auto';
+  // preload 'none': file musik (±4 MB) baru diunduh setelah tamu menekan
+  // "Buka Undangan", jadi halaman pembuka tetap ringan di jaringan lambat.
+  audio.preload = 'none';
   audio.src = src;
 
-  audio.addEventListener('canplay', () => {
-    MUSIK.siap = true;
-    perbaruiTombolMusik();
-  });
+  audio.addEventListener('loadedmetadata', perbaruiTombolMusik);
 
   // Kalau file musiknya belum ada, tombol disembunyikan agar tidak jadi tombol mati.
   audio.addEventListener('error', () => {
@@ -301,13 +302,23 @@ function initCover() {
 }
 
 /* ---------- Nama tamu dari link (?to=Nama%20Tamu) ---------- */
+// Baris "Kepada Yth, / Bapak/Ibu/Saudara/i / Nama / di Tempat" di cover hanya
+// muncul kalau link memuat ?to=. Tanpa itu, cover tampil seperti biasa.
+
+function namaTamuDariLink() {
+  const mentah = new URLSearchParams(window.location.search).get('to');
+  return String(mentah || '').trim().slice(0, 80);
+}
 
 function initGuestName() {
-  const guest = new URLSearchParams(window.location.search).get('to');
-  if (!guest) return;
+  const tamu = namaTamuDariLink();
+  if (!tamu) return;
 
   const line = $('guestLine');
-  $('guestName').textContent = guest;
+  const nama = $('guestName');
+  if (!line || !nama) return;
+
+  nama.textContent = tamu;
   line.hidden = false;
 }
 
@@ -315,6 +326,8 @@ function initGuestName() {
 
 function initCountdown() {
   const target = new Date(CONFIG.weddingDate).getTime();
+  const kotak = $('countdown');
+  const selesai = $('countdownDone');
   const fields = {
     days: $('cdDays'),
     hours: $('cdHours'),
@@ -328,10 +341,17 @@ function initCountdown() {
   function render() {
     const diff = target - Date.now();
 
+    // Setelah hari-H lewat (atau tanggal di konten.js tidak valid), angka 00
+    // diganti kalimat penutup supaya tidak terlihat seperti hitungan rusak.
     if (Number.isNaN(target) || diff <= 0) {
       Object.values(fields).forEach((el) => { el.textContent = '00'; });
+      if (kotak) kotak.hidden = true;
+      if (selesai) selesai.hidden = false;
       return;
     }
+
+    if (kotak) kotak.hidden = false;
+    if (selesai) selesai.hidden = true;
 
     fields.days.textContent = pad(Math.floor(diff / 86400000));
     fields.hours.textContent = pad(Math.floor(diff / 3600000) % 24);
@@ -390,6 +410,10 @@ function initRsvp() {
   const pesanGagal = ambilKonten('rsvp.gagal') || 'Konfirmasi belum terkirim. Coba lagi ya.';
   const pesanWajibNama = ambilKonten('rsvp.wajibNama') || 'Mohon isi nama terlebih dahulu.';
   const labelTombol = tombol ? tombol.textContent.trim() : 'Kirim Konfirmasi';
+
+  // Nama dari link (?to=Nama) langsung mengisi kolom Nama; tamu tetap bisa mengubahnya.
+  const namaLink = namaTamuDariLink();
+  if (namaLink && nameInput && !nameInput.value.trim()) nameInput.value = namaLink;
 
   // Nama tamu dari link (?to=Nama) ikut dikirim supaya rekap di Sheets jelas.
   function namaTamu() {
@@ -450,7 +474,17 @@ function initRsvp() {
       sukses.textContent = pesanSukses;
       sukses.hidden = false;
       form.reset();
-      if (tombol) tombol.textContent = 'Terkirim';
+      // form.reset() mengosongkan kolom Nama; nama dari link dipasang lagi.
+      if (namaLink) nameInput.value = namaLink;
+      if (tombol) {
+        tombol.textContent = 'Terkirim';
+        // Tombol aktif lagi setelah beberapa detik: tamu kadang perlu mengirim
+        // ulang, mis. setelah salah memilih kehadiran.
+        window.setTimeout(() => {
+          tombol.disabled = false;
+          tombol.textContent = labelTombol;
+        }, 4000);
+      }
     } catch (err) {
       error.textContent = pesanGagal;
       error.hidden = false;

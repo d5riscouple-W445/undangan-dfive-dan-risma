@@ -1,5 +1,5 @@
 /* =============================================================
-   DATA UNDANGAN — Raka & Nadia
+   DATA UNDANGAN — D. Five & Risma
    -------------------------------------------------------------
    INI SATU-SATUNYA FILE YANG PERLU DIEDIT UNTUK MENGUBAH TEKS.
 
@@ -19,6 +19,20 @@ const KONTEN = {
     panggilanWanita: 'Risma',
     tanggal: 'Minggu, 27 Desember 2026',
     catatan: 'Mohon maaf apabila ada kesalahan penulisan nama dan gelar',
+  },
+
+  /* ---------- Sapaan tamu di cover (dari link ?to=Nama) ---------- */
+  // Muncul otomatis saat link dibuka dengan ?to=Nama. Contoh hasil di cover:
+  //   Kepada Yth,
+  //   Bapak/Ibu/Saudara/i
+  //   Budi Santoso
+  //   di Bandung
+  // Kosongkan salah satu baris jika tidak ingin ditampilkan.
+  tamu: {
+    pembuka: 'Kepada Yth,',
+    sapaan: 'Bapak/Ibu/Saudara/i',
+    // Ganti "Tempat" dengan kota/daerah tamu, mis. 'di Bandung'.
+    tempat: 'di Tempat',
   },
 
   /* ---------- Kedua mempelai ---------- */
@@ -45,6 +59,8 @@ const KONTEN = {
     // Format: TAHUN-BULAN-TANGGALTHH:MM:SS+07:00 (WIB). Jam 08.00 = mulai akad.
     target: '2026-12-27T08:00:00+07:00',
     tanggal: 'Minggu, 27 Desember 2026 · Bandung',
+    // Tampil menggantikan angka countdown setelah hari-H lewat.
+    selesai: 'Hari bahagia telah tiba.',
   },
 
   /* ---------- Rangkaian acara ---------- */

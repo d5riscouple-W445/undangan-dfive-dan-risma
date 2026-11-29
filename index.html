@@ -6,6 +6,17 @@
   <meta name="theme-color" content="#3d4f43">
   <title>D. Five &amp; Risma — Minggu, 27 Desember 2026</title>
   <meta name="description" content="Undangan pernikahan D. Five &amp; Risma, Minggu 27 Desember 2026 di Pameungpeuk, Kabupaten Bandung.">
+  <!-- Pratinjau saat link dibagikan lewat WhatsApp/media sosial.
+       Alamat di bawah memakai URL GitHub Pages, jadi tetap benar walau link
+       dibuka dengan ?to=Nama. Gambarnya pakai foto galeri pertama. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Undangan D. Five &amp; Risma">
+  <meta property="og:title" content="D. Five &amp; Risma — Minggu, 27 Desember 2026">
+  <meta property="og:description" content="Undangan pernikahan D. Five &amp; Risma, Minggu 27 Desember 2026 di Pameungpeuk, Kabupaten Bandung. Merupakan suatu kehormatan apabila Bapak/Ibu/Saudara berkenan hadir.">
+  <meta property="og:url" content="https://d5riscouple-w445.github.io/undangan-dfive-dan-risma/">
+  <meta property="og:image" content="https://d5riscouple-w445.github.io/undangan-dfive-dan-risma/assets/img/gallery-1.jpeg">
+  <meta property="og:image:alt" content="Foto kedua mempelai D. Five &amp; Risma">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -21,12 +32,21 @@
     <div class="cover__inner">
       <p class="eyebrow eyebrow--light">The Wedding Of</p>
       <h1 class="cover__names">
-        <span class="cover__name" data-k="cover.panggilanPria">Raka</span>
+        <span class="cover__name" data-k="cover.panggilanPria">D. Five</span>
         <span class="cover__amp" aria-hidden="true">&amp;</span>
-        <span class="cover__name" data-k="cover.panggilanWanita">Nadia</span>
+        <span class="cover__name" data-k="cover.panggilanWanita">Risma</span>
       </h1>
-      <p class="cover__date" data-k="cover.tanggal">Sabtu, 12 Desember 2026</p>
-      <p class="cover__guest" id="guestLine" hidden>Kepada <strong id="guestName"></strong></p>
+      <p class="cover__date" data-k="cover.tanggal">Minggu, 27 Desember 2026</p>
+
+      <!-- Sapaan tamu: muncul hanya kalau link memakai ?to=Nama (lihat
+           initGuestName di assets/app.js). Teks pembuka, sapaan, dan "di …"
+           diatur di bagian "tamu" pada assets/konten.js. -->
+      <p class="cover__guest" id="guestLine" hidden>
+        <span class="cover__guest-to" data-k="tamu.pembuka">Kepada Yth,</span>
+        <span class="cover__guest-salam" data-k="tamu.sapaan">Bapak/Ibu/Saudara/i</span>
+        <strong class="cover__guest-name" id="guestName"></strong>
+        <span class="cover__guest-place" data-k="tamu.tempat">di Tempat</span>
+      </p>
       <button class="btn btn--light" id="openBtn" type="button">Buka Undangan</button>
       <p class="cover__note" data-k="cover.catatan">Mohon maaf apabila ada kesalahan penulisan nama dan gelar</p>
     </div>
@@ -62,16 +82,16 @@
 
       <div class="reveal couple__card">
         <span class="monogram" aria-hidden="true" data-monogram="mempelai.pria.nama">R</span>
-        <h3 class="couple__name" data-k="mempelai.pria.nama">Raka Aditya Pratama</h3>
-        <p class="couple__meta" data-k="mempelai.pria.keterangan">Putra pertama dari<br>Bpk. Hendra Pratama &amp; Ibu Sri Wahyuni</p>
+        <h3 class="couple__name" data-k="mempelai.pria.nama">D. Five Zulkhaidir S.E.</h3>
+        <p class="couple__meta" data-k="mempelai.pria.keterangan">Putra ke-5 dari<br>Bpk. H. Ade Sukmawan S.Kom. &amp; Ibu Hj. Neneng Nurhayati S.Pd.</p>
       </div>
 
       <p class="couple__amp reveal">&amp;</p>
 
       <div class="reveal couple__card">
         <span class="monogram" aria-hidden="true" data-monogram="mempelai.wanita.nama">N</span>
-        <h3 class="couple__name" data-k="mempelai.wanita.nama">Nadia Ayu Lestari</h3>
-        <p class="couple__meta" data-k="mempelai.wanita.keterangan">Putri kedua dari<br>Bpk. Agus Lestari &amp; Ibu Retno Palupi</p>
+        <h3 class="couple__name" data-k="mempelai.wanita.nama">Risma Raisa Evania S.Pd.</h3>
+        <p class="couple__meta" data-k="mempelai.wanita.keterangan">Putri ke-2 dari<br>Bpk. H. Rohidin &amp; Ibu Hj. Rosita</p>
       </div>
     </section>
 
@@ -88,7 +108,8 @@
           <div class="countdown__unit"><span class="countdown__value" id="cdSeconds">00</span><span class="countdown__label">Detik</span></div>
         </div>
 
-        <p class="countdown__date" data-k="countdown.tanggal">Sabtu, 12 Desember 2026 · Bandung</p>
+        <p class="countdown__done" id="countdownDone" data-k="countdown.selesai" hidden>Hari bahagia telah tiba.</p>
+        <p class="countdown__date" data-k="countdown.tanggal">Minggu, 27 Desember 2026 · Bandung</p>
       </div>
     </section>
 
@@ -208,7 +229,7 @@
           apabila Bapak/Ibu/Saudara berkenan hadir.
         </p>
         <p class="closing__thanks" data-k="penutup.thanks">Terima kasih</p>
-        <p class="closing__names" data-k="penutup.nama">Raka &amp; Nadia</p>
+        <p class="closing__names" data-k="penutup.nama">D. Five &amp; Risma</p>
       </div>
     </footer>
 

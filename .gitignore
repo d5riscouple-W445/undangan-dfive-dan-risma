@@ -1,4 +1,6 @@
 # File kerja lokal, tidak perlu ikut ke GitHub
+# Alat pembuat link tamu: hanya dipakai di laptop, jangan sampai ikut terunggah.
+buat-link.html
 .dev-server.log
 .dev-server.pid
 .freebuff/
