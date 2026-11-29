@@ -190,6 +190,14 @@
           <a id="rsvpWaLink" href="#" target="_blank" rel="noopener">Kirim konfirmasi lewat WhatsApp</a>
         </p>
       </form>
+
+      <!-- Ucapan terbaru dari sheet RSVP, diambil lewat Apps Script (aksi=ucapan).
+           Hanya nama dan ucapan; jumlah tamu tidak ditampilkan. -->
+      <div class="ucapan reveal" id="ucapanBox" hidden>
+        <h3 class="ucapan__title">Ucapan &amp; Doa</h3>
+        <ul class="ucapan__list" id="ucapanList"></ul>
+        <p class="ucapan__note">Ucapan baru muncul setelah halaman dimuat ulang.</p>
+      </div>
     </section>
 
     <!-- Penutup -->

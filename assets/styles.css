@@ -643,6 +643,60 @@ select.field__input { appearance: none; background-image: none; }
   cursor: default;
 }
 
+/* ---------- Ucapan & Doa ---------- */
+
+.ucapan {
+  max-width: 30rem;
+  margin: 1.9rem auto 0;
+  text-align: left;
+}
+
+.ucapan__title {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+  text-align: center;
+}
+
+.ucapan__list {
+  display: grid;
+  gap: .7rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ucapan__item {
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(92, 115, 97, .18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .72);
+}
+
+.ucapan__name {
+  font-size: .7rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--sage-dark);
+}
+
+.ucapan__text {
+  margin-top: .35rem;
+  font-size: .88rem;
+  line-height: 1.75;
+  color: var(--ink);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.ucapan__note {
+  margin-top: .9rem;
+  font-size: .7rem;
+  text-align: center;
+  color: var(--muted);
+}
+
 /* ---------- Penutup ---------- */
 
 .section--closing {

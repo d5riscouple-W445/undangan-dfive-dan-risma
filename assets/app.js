@@ -463,6 +463,52 @@ function initRsvp() {
   });
 }
 
+/* ---------- Daftar ucapan dari sheet RSVP ---------- */
+// Diambil lewat doGet Apps Script dengan ?aksi=ucapan. Balasannya hanya nama dan
+// ucapan (tanpa jumlah tamu), jadi aman ditampilkan di halaman publik.
+// Kalau endpoint-nya masih versi lama atau sedang mati, bagian ini tidak muncul.
+
+function initUcapan() {
+  const box = $('ucapanBox');
+  const list = $('ucapanList');
+  if (!box || !list) return;
+
+  const scriptUrl = teksNilai(ambilKonten('rsvp.scriptUrl'));
+  if (!scriptUrl) return;
+
+  const alamat = `${scriptUrl}${scriptUrl.includes('?') ? '&' : '?'}aksi=ucapan`;
+
+  fetch(alamat, { method: 'GET', redirect: 'follow' })
+    .then((respons) => respons.json())
+    .then((hasil) => {
+      const daftar = Array.isArray(hasil && hasil.ucapan) ? hasil.ucapan : [];
+      const tampil = daftar.filter((item) => item && teksNilai(item.ucapan));
+      if (tampil.length === 0) return;
+
+      list.innerHTML = '';
+      tampil.forEach((item) => {
+        const baris = document.createElement('li');
+        baris.className = 'ucapan__item';
+
+        const nama = document.createElement('p');
+        nama.className = 'ucapan__name';
+        nama.textContent = teksNilai(item.nama) || 'Tamu';
+
+        const teks = document.createElement('p');
+        teks.className = 'ucapan__text';
+        teks.textContent = teksNilai(item.ucapan);
+
+        baris.append(nama, teks);
+        list.append(baris);
+      });
+
+      box.hidden = false;
+    })
+    .catch(() => {
+      // Diam saja: tanpa daftar ucapan undangan tetap berjalan normal.
+    });
+}
+
 renderAcara();
 renderGaleri();
 renderRekening();
@@ -473,3 +519,4 @@ initGuestName();
 initCountdown();
 initReveal();
 initRsvp();
+initUcapan();

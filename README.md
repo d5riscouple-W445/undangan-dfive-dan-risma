@@ -210,6 +210,25 @@ rsvp: {
 Setelah diisi, tombol **Kirim Konfirmasi** menyimpan jawaban ke sheet `RSVP`:
 Waktu, Nama, Kehadiran, Jumlah tamu, Ucapan, dan nama tamu dari link `?to=`.
 
+### Menampilkan ucapan di undangan
+
+Di bawah formulir ada bagian **Ucapan & Doa** yang berisi 30 ucapan terbaru langsung dari
+sheet `RSVP`. Datanya diambil lewat `doGet` yang sama dengan alamat:
+
+```
+https://script.google.com/macros/s/AKfycb.../exec?aksi=ucapan
+```
+
+Balasannya hanya **nama dan ucapan**; jumlah tamu dan nama tamu dari link `?to=` tidak ikut
+dikirim. Ucapan yang kolomnya kosong dilewati.
+
+- Bagian ini butuh `Code.gs` versi terbaru yang sudah di-deploy (lihat catatan *New version* di bawah).
+- Kalau endpoint belum mendukung `aksi=ucapan`, bagian ini otomatis tidak muncul — undangan tetap normal.
+- Ucapan yang baru dikirim baru terlihat setelah halaman dimuat ulang.
+
+Untuk memeriksa dari terminal: `curl -sSL "<url>/exec?aksi=ucapan"` harus membalas
+`{"ok":true,"ucapan":[...]}`.
+
 ### Kalau `scriptUrl` belum diisi atau gagal
 
 Undangan tidak menampilkan error teknis: pesan singkat muncul, lalu tautan
