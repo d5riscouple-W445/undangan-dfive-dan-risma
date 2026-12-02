@@ -74,8 +74,8 @@ Foto galeri diatur lewat daftar `galeri` di `assets/konten.js`, bukan di `index.
 
 ```js
 galeri: [
-  { src: 'assets/img/gallery-1.jpeg', alt: 'Keterangan foto' },
   { src: 'assets/img/gallery-2.jpeg', alt: 'Keterangan foto' },
+  { src: 'assets/img/gallery-4.jpeg', alt: 'Keterangan foto' },
 ],
 ```
 
@@ -87,7 +87,8 @@ Cara menambah foto:
 
 Foto **pertama** tampil besar (16:10), foto berikutnya mengisi dua kolom (4:3). Jumlah
 foto bebas; `alt` adalah teks pengganti kalau foto gagal dimuat (baiknya diisi singkat).
-Saat ini terpasang 9 foto (`assets/img/gallery-1.jpeg` … `gallery-9.jpeg`).
+Saat ini terpasang 8 foto (`assets/img/gallery-2.jpeg` … `gallery-9.jpeg`); foto pembuka
+memakai `gallery-3.jpeg`. Urutan tampil mengikuti urutan baris di daftar `galeri`.
 
 ## Basmalah di atas kutipan
 
@@ -210,6 +211,44 @@ Membuat link satu per satu terlalu lama kalau tamunya puluhan. Ada alat bantu lo
 Alamat undangan dan template pesan tersimpan di browser (localStorage), jadi cukup diisi
 sekali. File ini sengaja masuk `.gitignore` — hanya ada di laptop, tidak pernah ikut
 terunggah ke GitHub Pages.
+
+### Membuka alat ini dari HP
+
+Ada dua cara, pilih yang paling nyaman:
+
+**Cara 1 — kirim filenya ke HP (paling sederhana, tanpa server).**
+`buat-link.html` adalah satu file mandiri (HTML + CSS + JS jadi satu), jadi bisa dibuka
+di browser HP tanpa internet dan tanpa server.
+
+1. Kirim file `buat-link.html` ke HP: WhatsApp ke diri sendiri, Google Drive, email, atau kabel USB.
+2. Buka file itu di HP — pilih **buka dengan Chrome/Safari** (bukan aplikasi lain).
+   URL-nya akan berawalan `file:///…`, dan itu normal.
+
+Catatan: isian tersimpan di browser masing-masing perangkat. Kalau mengisi di HP, isian
+di laptop tidak ikut berubah.
+
+**Cara 2 — buka lewat Wi-Fi rumah (tanpa memindah file).**
+HP dan laptop harus tersambung ke Wi-Fi yang sama, dan server harus mendengarkan alamat
+jaringan laptop (bukan `127.0.0.1`, yang hanya bisa dibuka dari laptop itu sendiri).
+
+1. Cari alamat IP laptop: jalankan `ipconfig` di Command Prompt, lihat **IPv4 Address**
+   pada adapter yang tersambung (mis. `192.168.1.65`).
+2. Di folder undangan, jalankan server dengan alamat itu:
+
+   ```bash
+   HOST=192.168.1.65 PORT=5178 bun run dev-server.js
+   ```
+
+   di Command Prompt Windows: `set HOST=192.168.1.65 && set PORT=5178 && bun run dev-server.js`
+   (kalau `bun` belum terpasang, jalankan undangan seperti biasa dan buka `buat-link.html`
+   langsung dari laptop).
+3. Di browser HP buka `http://192.168.1.65:5178/buat-link.html`.
+4. Bila halaman tidak terbuka, izinkan **bun/node** pada Windows Firewall saat muncul
+   pertanyaan (jaringan **Private**), dan pastikan Wi-Fi HP bukan "jaringan tamu" yang
+   memisahkan perangkat.
+
+Selama server jalan hanya di `127.0.0.1`, alamat itu tidak akan bisa dibuka dari HP —
+itu memang perilaku bawaan, bukan kerusakan.
 
 ## RSVP: formulir di undangan → Google Sheets
 

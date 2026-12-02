@@ -1,6 +1,9 @@
 // Server statis kecil untuk preview lokal (bukan bagian dari undangan)
 const ROOT = import.meta.dir;
-const PORT = 5178;
+const PORT = Number(process.env.PORT) || 5178;
+// HOST bisa diisi alamat LAN komputer (mis. 192.168.1.65) supaya halaman
+// pembuat link bisa dibuka dari HP di Wi-Fi yang sama. Bawaannya hanya lokal.
+const HOST = process.env.HOST || '127.0.0.1';
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -16,7 +19,7 @@ const TYPES = {
 
 Bun.serve({
   port: PORT,
-  hostname: '127.0.0.1',
+  hostname: HOST,
   async fetch(request) {
     const url = new URL(request.url);
     let pathname = decodeURIComponent(url.pathname);
@@ -38,4 +41,7 @@ Bun.serve({
   },
 });
 
-console.log(`Undangan berjalan di http://127.0.0.1:${PORT}`);
+console.log(`Undangan berjalan di http://${HOST}:${PORT}`);
+if (HOST !== '127.0.0.1' && HOST !== 'localhost') {
+  console.log(`Dari HP (Wi-Fi sama): http://${HOST}:${PORT}/buat-link.html`);
+}

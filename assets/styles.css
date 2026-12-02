@@ -463,7 +463,9 @@ a { color: inherit; }
   background: var(--cream-deep);
 }
 
-.gallery__item:first-child { grid-column: 1 / -1; }
+/* Foto pembuka dan foto penutup selebar kartu. */
+.gallery__item:first-child,
+.gallery__item:last-child { grid-column: 1 / -1; }
 
 .gallery__item img {
   width: 100%;
@@ -472,7 +474,8 @@ a { color: inherit; }
   transition: transform .6s ease;
 }
 
-.gallery__item:first-child img { aspect-ratio: 16 / 10; }
+.gallery__item:first-child img,
+.gallery__item:last-child img { aspect-ratio: 16 / 10; }
 
 /* Kotak pengganti untuk foto yang filenya belum ada. */
 .gallery__item.is-empty {
@@ -483,7 +486,8 @@ a { color: inherit; }
   background: var(--cream);
 }
 
-.gallery__item:first-child.is-empty { aspect-ratio: 16 / 10; }
+.gallery__item:first-child.is-empty,
+.gallery__item:last-child.is-empty { aspect-ratio: 16 / 10; }
 
 .gallery__empty {
   padding: 1rem;

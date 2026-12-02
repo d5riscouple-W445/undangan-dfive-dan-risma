@@ -89,11 +89,10 @@ const KONTEN = {
   // Untuk menambah foto: simpan filenya di assets/img/, lalu tambah satu baris { src, alt }.
   // Selama file fotonya belum ada, tempatnya tampil sebagai kotak "Foto menyusul".
   galeri: [
-    { src: 'assets/img/gallery-1.jpeg', alt: 'Kedua mempelai berfoto bersama di depan dekorasi bunga' },
-    { src: 'assets/img/gallery-2.jpeg', alt: 'Kedua mempelai di depan dekorasi bunga bertanda R & D' },
     { src: 'assets/img/gallery-3.jpeg', alt: 'Cincin pernikahan di telapak tangan kedua mempelai' },
+    { src: 'assets/img/gallery-2.jpeg', alt: 'Kedua mempelai di depan dekorasi bunga bertanda R & D' },
     { src: 'assets/img/gallery-4.jpeg', alt: 'Keluarga duduk bersama saat prosesi akad nikah' },
-    { src: 'assets/img/gallery-5.jpeg', alt: 'Kedua mempelai di depan dekorasi bunga' },
+    { src: 'assets/img/gallery-5.jpeg', alt: 'Kedua mempelai berfoto dengan buket bunga' },
     { src: 'assets/img/gallery-6.jpeg', alt: 'Momen kebersamaan keluarga di hari akad' },
     { src: 'assets/img/gallery-7.jpeg', alt: 'Prosesi akad nikah di depan dekorasi bunga' },
     { src: 'assets/img/gallery-8.jpeg', alt: 'Mempelai wanita dan keluarga saat acara' },
