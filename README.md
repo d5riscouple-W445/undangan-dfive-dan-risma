@@ -136,12 +136,16 @@ Setiap rekening tampil sebagai kartu dengan tombol **Salin Nomor**. Selama `daft
 kosong, bagian ini tidak muncul sama sekali di undangan. Nomor ditulis sebagai teks (boleh
 pakai spasi/tanda hubung, mis. `1234 5678 90`) — yang disalin persis seperti yang ditulis.
 
-## Acara: akad & resepsi
+## Acara (akad, resepsi, pengajian)
 
-Kartu acara dibuat otomatis dari daftar `acara`. Acara yang `nama` **dan** `alamat`-nya
-kosong tidak ditampilkan, dan judul bagiannya mengikuti acara yang tampil. Karena itu akad
-yang belum dipakai cukup dibiarkan kosong; kalau nanti mau ditampilkan, isi `nama` dan
-`alamat`-nya.
+Satu blok `{ ... }` di daftar `acara` = satu kartu di halaman. Sekarang ada tiga kartu:
+Akad Nikah, Resepsi, dan Pengajian Umum. Acara yang `nama` **dan** `alamat`-nya kosong
+tidak ditampilkan, jadi blok yang belum dipakai cukup dibiarkan kosong.
+
+Karena semua acara bertempat di rumah mempelai wanita, alamat lengkap ditulis sekali di
+kartu pertama dan kartu berikutnya hanya memuat nama tempatnya. Kalau semua kartu memakai
+`nama` tempat yang sama, undangan otomatis menambahkan catatan kecil di bawah kartu bahwa
+lokasinya sama. Setiap baris di `jam` (dipisah `\n`) tampil sebagai baris baru.
 
 ## QR lokasi
 

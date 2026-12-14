@@ -64,15 +64,30 @@ const KONTEN = {
   },
 
   /* ---------- Rangkaian acara ---------- */
-  // Akad nikah & resepsi digabung dalam satu kartu. Setiap baris di "jam"
-  // (dipisah \n) tampil sebagai baris baru di kartu.
-  // Untuk menambah kartu lain, salin satu blok { ... } di bawah dan isi datanya.
+  // Satu blok { ... } = satu kotak/kartu di halaman. Tambah atau kurangi blok sesuai
+  // jumlah acara. Setiap baris di "jam" (dipisah \n) tampil sebagai baris baru.
+  // Semua acara di sini bertempat sama, jadi alamat lengkap ditulis sekali di kartu
+  // pertama; kartu berikutnya cukup nama tempatnya. "catatan" (boleh dikosongkan)
+  // tampil sebagai baris kecil di bawah nama tempat, mis. nama penceramah.
   acara: [
     {
-      label: 'Akad Nikah & Resepsi',
-      jam: 'Akad Nikah · 08.00 — 10.00 WIB\nResepsi · 11.00 — 17.00 WIB',
+      label: 'Akad Nikah',
+      jam: 'Minggu, 27 Desember 2026\n08.00 — 10.00 WIB',
       nama: 'Kediaman Mempelai Wanita',
       alamat: 'Jl. Waas, Sukasari, Kec. Pameungpeuk, Kabupaten Bandung, Jawa Barat, Indonesia',
+    },
+    {
+      label: 'Resepsi',
+      jam: 'Minggu, 27 Desember 2026\n11.00 — 17.00 WIB',
+      nama: 'Kediaman Mempelai Wanita',
+      alamat: '',
+    },
+    {
+      label: 'Pengajian Umum',
+      jam: 'Malam Senin\n20.00 WIB — selesai',
+      nama: 'Kediaman Mempelai Wanita',
+      alamat: '',
+      catatan: 'Bersama KH. Jamaludin Al-Busyiri',
     },
   ],
 

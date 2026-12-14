@@ -97,12 +97,22 @@ function renderAcara() {
     if (teksNilai(acara.jam)) kartu.append(buat('p', 'event__time', teksNilai(acara.jam)));
     if (teksNilai(acara.nama)) kartu.append(buat('h3', 'event__venue', teksNilai(acara.nama)));
     if (teksNilai(acara.alamat)) kartu.append(buat('p', 'event__address', teksNilai(acara.alamat)));
+    if (teksNilai(acara.catatan)) kartu.append(buat('p', 'event__note', teksNilai(acara.catatan)));
 
     list.append(kartu);
   });
 
-  const judul = $('acaraJudul');
-  if (judul) judul.textContent = tampil.map((acara) => teksNilai(acara.label)).filter(Boolean).join(' & ');
+  // Kalau semua acara memakai tempat yang sama, alamat cukup ditulis sekali di kartu
+  // pertama. Beri satu catatan supaya tamu tidak bingung kenapa kartu lain tanpa alamat.
+  const namaTempat = tampil.map((acara) => teksNilai(acara.nama));
+  const tempatSama = namaTempat.length > 1 && namaTempat.every((nama) => nama === namaTempat[0]);
+  const adaAlamat = tampil.some((acara) => teksNilai(acara.alamat));
+
+  if (tempatSama && adaAlamat) {
+    const catatan = buat('p', 'hint', 'Alamat lengkap ada di kartu pertama; semua acara bertempat di lokasi yang sama.');
+    catatan.style.marginTop = '1.1rem';
+    list.append(catatan);
+  }
 
   // Tombol Maps tetap ditampilkan walau semua kartu acara kosong.
   const section = document.querySelector('.section--events');
